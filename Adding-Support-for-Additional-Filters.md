@@ -29,3 +29,26 @@ For testing, you may also wish to include the test classes from the `base` modul
     </dependency>
 
 You should also add your new submodule as a dependency to the `filters/bundle.pom.xml`, so that the new filter is included in the bundle distributions.
+
+### Implementing the Filter
+Filters should generally implement subclasses of these three base classes:
+* `WSOkapiFilter` - the main filter implementation
+* `WSOkapiFilterConfigurationData` - the configuration data class, which should be parameterized for the specific `IParameters` implementation used by the Okapi filter.  If the filter is not configurable, this may be omitted.
+* `WSOkapiFilterUI` - the UI implementation class, which may expose values from the Okapi `IParameters` instance, in addition to any other settings required by the filter.
+
+#### Adding desc.xml
+In order to deploy your filter to WorldServer, you should add a `src/main/resources/desc.xml` file that contains an entry for your filter.  It should look something like this:
+
+    <components>
+        <filter class="com.spartansoftwareinc.ws.okapi.filters.json.JSONWSOkapiFilter"/>
+    </components>
+
+You should also edit the `desc.xml` files in the bundle projects so that the filter is deployed by the bundles as well:
+* `filters/bundle/src/main/resources/desc.xml`
+* `bundle/src/main/resources/desc.xml`
+
+
+TODO
+- Writing a UI
+- partial uis
+- toXML/fromXML
