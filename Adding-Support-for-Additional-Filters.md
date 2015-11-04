@@ -47,8 +47,12 @@ You should also edit the `desc.xml` files in the bundle projects so that the fil
 * `filters/bundle/src/main/resources/desc.xml`
 * `bundle/src/main/resources/desc.xml`
 
+#### XML serialization for filter configurations
+
+`WSOkapiFilterConfigurationData` provides default implementations of the `toXML` and `fromXML` that will wrap the Okapi `IParameters` data for a filter configuration in XML for serialization and use with WorldServer's Import/Export Objects functionality.
+
+If you want to support additional configuration parameters, you can add these to the serialization by implementing the `saveAdditionalConfiguration` and `loadAdditionalConfiguration` methods in your `WSOkapiFilterConfigurationData` subclass.
 
 TODO
 - Writing a UI
 - partial uis
-- toXML/fromXML
