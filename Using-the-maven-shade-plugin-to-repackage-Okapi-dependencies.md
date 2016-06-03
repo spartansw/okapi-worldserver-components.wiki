@@ -8,6 +8,14 @@ One solution to this is to ensure that all components are deployed as a single b
 
 In either of these locations, you can use package relocation in the `maven-shade-plugin` to move the code and dependencies to a distinct package space.
 
+### Building from the `repackaged-okapi` branch
+
+As of the 1.4 dev cycle, there is a branch called `repackaged-okapi` that repackages the following code:
+* `net.sf.okapi.*`
+* `org.apache.*`
+
+You will need to build artifacts from this branch yourself, as they are not currently part of the distribution.  Additional repackaging may be done using the steps described below.
+
 ### Using Package Relocation in the `maven-shade-plugin`
 
 An example is here, but the docs are not great.  In general, you add a <relocations> section to your shade configuration, which contains one or more <relocation> elements that specify package transformations to apply. Each relocation consists of a <pattern> (input) and <shadedPattern> (output).  For example, to repackage all code in the `net.sf.okapi` namespace to `m28.net.sf.okapi`, you could use:
