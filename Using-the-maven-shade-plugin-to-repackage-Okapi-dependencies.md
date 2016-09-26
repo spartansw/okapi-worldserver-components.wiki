@@ -8,17 +8,18 @@ One solution to this is to ensure that all components are deployed as a single b
 
 In either of these locations, you can use package relocation in the `maven-shade-plugin` to move the code and dependencies to a distinct package space.
 
-### Building from the `repackaged-okapi` branch
+### Default Repackaging in the `okapi-worldserver-components` Build
 
-As of the 1.4 dev cycle, there is a branch called `repackaged-okapi` that repackages the following code:
+As of the 1.4 dev cycle (September 26, 2016), the dev branch repackages the following code:
 * `net.sf.okapi.*`
 * `org.apache.*`
 
-You will need to build artifacts from this branch yourself, as they are not currently part of the distribution.  Additional repackaging may be done using the steps described below.
+Subsequent snapshot builds and the 1.4 release build will include repackaged dependencies in this way.
+Additional repackaging may be done using the steps described below.
 
 ### Using Package Relocation in the `maven-shade-plugin`
 
-An example is here, but the docs are not great.  In general, you add a <relocations> section to your shade configuration, which contains one or more <relocation> elements that specify package transformations to apply. Each relocation consists of a <pattern> (input) and <shadedPattern> (output).  For example, to repackage all code in the `net.sf.okapi` namespace to `m28.net.sf.okapi`, you could use:
+You can add a <relocations> section to your shade configuration, which contains one or more <relocation> elements that specify package transformations to apply. Each relocation consists of a <pattern> (input) and <shadedPattern> (output).  For example, to repackage all code in the `net.sf.okapi` namespace to `m28.net.sf.okapi`, you could use:
 
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
@@ -49,13 +50,6 @@ An example is here, but the docs are not great.  In general, you add a <relocati
           </execution>
         </executions>
       </plugin>
-
-It is also common to want to generate a version-specific `shadedPattern` value based on variables in the build.  However, there are two things to watch out for:
-
-* Components in Java package names can't begin with a number.  So you need to use `_1._0.net.sf.okapi` instead of `1.0.net.sf.okapi`.
-* Components in Java package names can't include a hyphen.  So `1.0-SNAPSHOT.net.sf.okapi` won't work.
-
-Shade will happily apply transformations that break these two rules, but the components will not upload to WorldServer successfully.  Taken together, these mean that many values for `${project.artifactId}` and `${project.version}` won't work as relocation prefixes!
 
 #### Updating `desc.xml`
 
