@@ -8,11 +8,11 @@ The Microsoft Translation Hub MT Adapter allows WorldServer to leverage the Micr
 
 Since DataMarket- and Azure-based subscriptions require different configuration data and API calls to authenticate them, your configuration will depend on what kind of subscription you have.
 
-_Release 1.4 is the last version of `okapi-worldserver-components` that will support DataMarket authentication._
-
 #### Configuring authentication for DataMarket (release 1.4)
 
 Configure the `Client ID` and `Client Secret` fields with the appropriate credentials.
+
+_Release 1.4 is the last version of `okapi-worldserver-components` that will support DataMarket authentication._
 
 #### Configuring authentication for Azure (release 1.5+)
 
@@ -35,3 +35,9 @@ This option determines how WorldServer assigns a score to the MT results.
 * Select `Use MS Hub Value` to use the value that Microsoft provides with the results.  This is internally calculated and is generally around 90.
 * Select `Use Custom Value` and type your own value (between 0-100) to use a fixed value that you prefer.
 
+## Using the Hub MT Automatic Action
+
+This optional action can be inserted in a workflow to do additional processing of XML and HTML tags when performing MT.  This will generally result in slightly better formatting fidelity in machine translated target segments, and solves some cases that are not handled well in the adapter itself.
+
+### Adding the Hub MT AA to a workflow
+* If you are using the Hub MT AA, you should add it to your workflow after the Segment Asset implementation.
