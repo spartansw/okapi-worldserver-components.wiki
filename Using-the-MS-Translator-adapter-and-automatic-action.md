@@ -35,7 +35,7 @@ This option determines how WorldServer assigns a score to the MT results.
 * Select `Use MS Hub Value` to use the value that Microsoft provides with the results.  This is internally calculated and is generally around 90.
 * Select `Use Custom Value` and type your own value (between 0-100) to use a fixed value that you prefer.
 
-#### AIS Path for Locale Overrides
+#### AIS Path for Locale Overrides (release 1.5+)
 In some cases, the locale code used by WorldServer may not be the one that the Microsoft Translator service expects.  The connector will automatically remap several locale variants to appropriate codes for Translator:
 * **Traditional Chinese**: `zh-tw`, `zh-hant`, `zh-cht`, and `zh-hk` will be remapped to `zh-CHT`.
 * **Simplified Chinese**: Other `zh-` variants, including `zh-cn`, `zh-hans`, and `zh-chs` will be remapped to `zh-CHS`.
