@@ -22,18 +22,32 @@ _This code will be supported in release 1.5, and is available on the dev branch.
 
 ### Other Fields
 
-### Category
+#### Category
 If you are using a custom trained engine, put the Category ID in the `Category` field.  If not, leave it blank.
 
-### Include Codes for MT
+#### Include Codes for MT
 This switch determines whether WorldServer should pass placeholders to the adapter.  If this is enabled, these placeholders will be sent for MT.  If this is disabled, placeholders will be stripped before MT and reinserted into the target segment at a fixed location (typically start or end of the segment.)
 
 In most cases, you will want to enable this option.  One exception is if you are using the adapter in conjunction with the Hub MT Automatic Action (see below).
 
-### MT Match Score
+#### MT Match Score
 This option determines how WorldServer assigns a score to the MT results.
 * Select `Use MS Hub Value` to use the value that Microsoft provides with the results.  This is internally calculated and is generally around 90.
 * Select `Use Custom Value` and type your own value (between 0-100) to use a fixed value that you prefer.
+
+#### AIS Path for Locale Overrides
+In some cases, the locale code used by WorldServer may not be the one that the Microsoft Translator service expects.  The connector will automatically remap several locale variants to appropriate codes for Translator:
+* **Traditional Chinese**: `zh-tw`, `zh-hant`, `zh-cht`, and `zh-hk` will be remapped to `zh-CHT`.
+* **Simplified Chinese**: Other `zh-` variants, including `zh-cn`, `zh-hans`, and `zh-chs` will be remapped to `zh-CHS`.
+* **Indonesian**: `in` (which Java uses) will be remapped to the more standard `id` (which Microsoft expects).
+
+In addition to this, some users may require custom locale mapping to support their business process.  For example, Microsoft Translator supports the `es-419` "Latin American Spanish" locale, but this locale is not supported in WorldServer.  Many users designate a dummy locale in WorldServer such as `es-CO` or `es-AR` to represent this locale.  When using MT, this dummy locale code must be mapped to `es-419` so that the correct MT engine is used.
+
+The "AIS Path for Locale Overrides" option exists to support this use case.  The value for this option should be an AIS path to a text file containing locale mappings.  The format of the file is very simple, `from-locale=to-locale`.  For example, this will remap `es-CO` to `es-419`:
+```
+es-CO=es-419
+```
+Any number of locale mappings can be supported in a single file.  The file is evaluated every time each time the MT Adapter is used.
 
 ### Configuring in AIS
 As with all MT Adapters, you must assign an MT Adapter Configuration to the target AIS path for your project.  If you are creating a project via the Project Type feature, WorldServer will do this for you.
