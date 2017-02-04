@@ -10,11 +10,11 @@ In either of these locations, you can use package relocation in the `maven-shade
 
 ### Default Repackaging in the `okapi-worldserver-components` Build
 
-As of the 1.4 dev cycle (September 26, 2016), the dev branch repackages the following code:
+As of the 1.5 release, the dev branch repackages the following code:
 * `net.sf.okapi.*`
 * `org.apache.*`
+* `com.ibm.icu.*`
 
-Subsequent snapshot builds and the 1.4 release build will include repackaged dependencies in this way.
 Additional repackaging may be done using the steps described below.
 
 ### Using Package Relocation in the `maven-shade-plugin`
