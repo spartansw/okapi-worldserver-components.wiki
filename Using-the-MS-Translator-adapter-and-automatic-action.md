@@ -18,7 +18,7 @@ _Release 1.4 is the last version of `okapi-worldserver-components` that will sup
 
 Configure the `Azure Key` field with the credentials from your Azure subscription.
 
-_This code will be supported in release 1.5, and is available on the dev branch._
+_This code is supported starting in release 1.5._
 
 ### Other Fields
 
